@@ -218,6 +218,18 @@ footer a{color:var(--blue)}
 
   var answers=new Array(Q.length).fill(null), i=0, who=null;
   var $=function(id){return document.getElementById(id);};
+
+  // Visit counter (added Nov 30, 2026): counts page openings and audit starts in the Leads Sheet.
+  // Nothing personal is sent: the ?src= tag on the link, the site the visitor came from, and a random id.
+  var SRC="", VID="";
+  try{SRC=(new URLSearchParams(location.search).get("src")||"").slice(0,40);}catch(e){}
+  try{VID=localStorage.getItem("leadAuditVid")||"";if(!VID){VID=Math.random().toString(36).slice(2,12);localStorage.setItem("leadAuditVid",VID);}}catch(e){VID="";}
+  function track(kind){
+    if(ENDPOINT.indexOf("http")!==0)return;
+    var ref="";try{ref=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
+    try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"visit",kind:kind,src:SRC,ref:ref,vid:VID})}).catch(function(){});}catch(e){}
+  }
+  track("visit");
   function show(id){["start","quiz","results"].forEach(function(s){$(s).hidden=(s!==id);});window.scrollTo(0,0);}
   function partOf(k){return PARTS.filter(function(p){return p.key===k;})[0];}
 
@@ -230,6 +242,7 @@ footer a{color:var(--blue)}
     err.hidden=true;
     who={name:name,email:email,org:$("org").value.trim(),role:$("role").value.trim(),website:$("website").value};
     answers=new Array(Q.length).fill(null); i=0;
+    track("start");
     show("quiz"); renderQ();
   });
 
@@ -290,7 +303,7 @@ footer a{color:var(--blue)}
 
   function send(){
     var msg=$("sent");
-    var payload={name:who.name,email:who.email,org:who.org,role:who.role,website:who.website,answers:answers};
+    var payload={name:who.name,email:who.email,org:who.org,role:who.role,website:who.website,answers:answers,src:SRC};
     if(ENDPOINT.indexOf("http")!==0){msg.textContent="Your results are below. (Email delivery is being set up.)";return;}
     fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
       .then(function(){msg.className="sent";msg.textContent="Done! We emailed a copy of your results to "+who.email+". If you don't see it in a few minutes, check your spam or promotions folder.";})
