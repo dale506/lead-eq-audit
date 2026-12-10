@@ -90,8 +90,65 @@ form.card{background:var(--surface);border-radius:16px;padding:1.5rem;display:gr
 footer{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;font-size:.88rem;color:var(--muted)}
 footer .wrap{display:grid;gap:.4rem}
 footer a{color:var(--blue)}
+/* Dashboard, added Dec 9, 2026 */
+.dash-title{display:grid;gap:.35rem}
+.dash-title h2{font-size:clamp(1.4rem,3.6vw,1.8rem)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.tile{background:var(--surface);border-radius:16px;padding:1.2rem;display:grid;gap:.4rem;align-content:start;min-width:0}
+.tile-label{font:600 .76rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.score-tile{grid-column:1/-1;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;padding:1.5rem}
+.score-words{display:grid;gap:.5rem}
+.score-words p{font-size:.98rem}
+.ring{position:relative;width:132px;height:132px}
+.ring-bg{fill:none;stroke:#DDE4F0;stroke-width:12}
+.ring-fg{fill:none;stroke:var(--blue);stroke-width:12;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .9s ease}
+.ring-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--display);font-variant-numeric:tabular-nums}
+.ring-num b{font-size:2.4rem;line-height:1;color:var(--blue)}
+.ring-num span{font-size:.8rem;color:var(--muted)}
+.mini b{font:700 1.1rem var(--display);line-height:1.25}
+.mini .mini-pct{font:700 1.8rem var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.mini p{font-size:.9rem;color:var(--muted)}
+.strong-tile{border-top:5px solid var(--green)}
+.start-tile{border-top:5px solid var(--gold)}
+.delta{font-weight:600;color:var(--blue)}
+.card-block{border:1px solid var(--line);border-radius:16px;padding:1.3rem;display:grid;gap:.8rem}
+.card-block h3{font-size:1.2rem}
+.card-block .sub{color:var(--muted);font-size:.95rem}
+.chart{display:grid;gap:.85rem}
+.crow{display:grid;grid-template-columns:9.5rem 1fr 3rem;gap:.75rem;align-items:center}
+.crow .cname{font-weight:600;line-height:1.25}
+.crow .cname em{font-style:normal;color:#B8892F;font-family:var(--display);margin-right:.3rem}
+.crow .ctag{display:block;font:600 .72rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.track{position:relative;height:22px;background:#EEF2F8;border-radius:4px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--blue);width:0;transition:width .8s ease}
+.track i.is-low{background:var(--gold)} .track i.is-high{background:var(--green)}
+.track .mark{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed #9AA6BD}
+.crow .cval{font:600 1rem var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.axis{display:grid;grid-template-columns:9.5rem 1fr 3rem;gap:.75rem;font-size:.78rem;color:var(--muted)}
+.axis div{position:relative;height:1rem}
+.axis span{position:absolute;transform:translateX(-50%)}
+.pillar summary{cursor:pointer;list-style:none;display:grid;gap:.6rem}
+.pillar summary::-webkit-details-marker{display:none}
+.pillar .more{font:600 .85rem var(--display);color:var(--blue)}
+.pillar[open] .more .closed{display:none} .pillar:not([open]) .more .opened{display:none}
+.answers{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.5rem}
+.answers li{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:start;font-size:.95rem;padding-top:.5rem;border-top:1px solid var(--line)}
+.chip{font:600 .78rem var(--display);padding:.2rem .6rem;border-radius:999px;background:var(--surface);color:var(--ink);white-space:nowrap}
+.chip.lo{background:var(--gold-soft);color:#7A5512}
+.lows{margin:0;padding-left:1.2rem;display:grid;gap:.6rem}
+.lows li span{display:block;font-size:.85rem;color:var(--muted)}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.plan li label{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;background:var(--surface);border-radius:12px;padding:.85rem 1rem;cursor:pointer}
+.plan input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--blue)}
+.plan b{display:block;font:600 .8rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.plan input:checked + span{opacity:.6;text-decoration:line-through}
+.history h4{font:600 1rem var(--display);margin:.4rem 0}
+.history ul{margin:0;padding-left:1.1rem;color:var(--muted)}
 [hidden]{display:none!important}
 @media (max-width:560px){.lead-row{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.qcard,form.card{padding:1.1rem}}
+@media (max-width:480px){.score-tile{grid-template-columns:1fr;justify-items:start}.crow,.axis{grid-template-columns:6.5rem 1fr 2.6rem}}
+@media (prefers-reduced-motion:reduce){.ring-fg,.track i{transition:none}}
+@media print{.hero,.cta .row,.keep-block,footer,.sent{display:none!important}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -104,7 +161,7 @@ footer a{color:var(--blue)}
     <h1>Is your workplace emotionally intelligent?</h1>
     <p>Emotional intelligence is not only about people. It is also about the environment around them: the culture, the habits and the unwritten rules that decide whether people thrive or quietly leave. This 5-minute self-check looks at both.</p>
     <div class="lead-row" aria-label="The four parts of the LEAD framework">
-      <div><b>L</b><span>Learn Emotional Intelligence</span></div>
+      <div><b>L</b><span>Learn Emotional Literacy</span></div>
       <div><b>E</b><span>Empower</span></div>
       <div><b>A</b><span>Align with Purpose</span></div>
       <div><b>D</b><span>Drive Positive Impact</span></div>
@@ -118,7 +175,7 @@ footer a{color:var(--blue)}
     <ul class="intro-list">
       <li>20 short statements, five for each part of LEAD.</li>
       <li>Answer for your workplace as it is today.</li>
-      <li>See your score right away, and get a copy by email with one next step for each part.</li>
+      <li>See your own LEAD dashboard right away: your score, your strongest part, where to start, and a 30-day plan. A copy comes to your inbox too.</li>
     </ul>
     <form class="card" id="who" novalidate>
       <div class="two">
@@ -151,13 +208,64 @@ footer a{color:var(--blue)}
 
   <section id="results" class="panel" hidden>
     <p class="sent wait" id="sent">Sending your results to your inbox…</p>
-    <div class="score-head">
-      <span class="eyebrow" style="color:var(--blue)">Your LEAD Workplace EQ Score</span>
-      <div class="big"><b id="total">0</b><span>out of 100</span></div>
-      <span class="band" id="band"></span>
-      <p id="bandtext"></p>
+    <div class="dash-title">
+      <span class="eyebrow" style="color:var(--blue)">Your LEAD Dashboard</span>
+      <h2 id="dash-h">Here is what your workplace is telling you</h2>
     </div>
-    <div class="pillars" id="pillars"></div>
+
+    <!-- Dashboard, added Dec 9, 2026 (owner: "a real dashboard that they can actually use", online only) -->
+    <div class="tiles">
+      <div class="tile score-tile">
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="ringfg" transform="rotate(-90 60 60)"/></svg>
+          <div class="ring-num"><b id="total">0</b><span>of 100</span></div>
+        </div>
+        <div class="score-words">
+          <span class="tile-label">Your LEAD Workplace EQ Score</span>
+          <span class="band" id="band"></span>
+          <p id="bandtext"></p>
+          <p class="delta" id="delta" hidden></p>
+        </div>
+      </div>
+      <div class="tile mini strong-tile"><span class="tile-label">Strongest part</span><b id="strong-name"></b><span class="mini-pct" id="strong-pct"></span><p>Protect it. It is what people are leaning on.</p></div>
+      <div class="tile mini start-tile"><span class="tile-label">Start here</span><b id="low-name"></b><span class="mini-pct" id="low-pct"></span><p>One change here tends to lift the rest.</p></div>
+    </div>
+
+    <div class="card-block">
+      <h3>Your LEAD at a glance</h3>
+      <p class="sub">Each part scored out of 100. The lines mark <b>Growing</b> (50) and <b>Thriving</b> (75).</p>
+      <div class="chart" id="chart" role="img" aria-label="Bar chart of your four LEAD scores"></div>
+    </div>
+
+    <div class="card-block">
+      <h3>What each part is telling you</h3>
+      <p class="sub">Tap a part to see how you answered each statement.</p>
+      <div class="pillars" id="pillars"></div>
+    </div>
+
+    <div class="card-block">
+      <h3>What pulled your score down</h3>
+      <p class="sub">The statements you rated lowest. These are the conversations worth having first.</p>
+      <ol class="lows" id="lows"></ol>
+    </div>
+
+    <div class="card-block plan-block">
+      <h3>Your 30-day plan: <span id="plan-part"></span></h3>
+      <p class="sub">One small step a week, built from the part where you scored lowest. Tick them off as you go; your ticks stay on this device.</p>
+      <ol class="plan" id="plan"></ol>
+    </div>
+
+    <div class="card-block keep-block">
+      <h3>Come back to your dashboard</h3>
+      <p class="sub">Your dashboard lives online. Bookmark it or save the link, then retake the audit in 30 days and watch your score move.</p>
+      <div class="row">
+        <button class="btn" id="copylink" type="button">Copy my dashboard link</button>
+        <button class="btn ghost" id="retake" type="button">Retake the audit</button>
+      </div>
+      <p class="note" id="copied" hidden>Link copied. Paste it into a note or bookmark it.</p>
+      <div class="history" id="history" hidden><h4>Your scores over time (on this device)</h4><ul id="histlist"></ul></div>
+    </div>
+
     <div class="cta">
       <h2>Want to talk through your results?</h2>
       <p>Bring your score to a short, no-pressure conversation with Dr. Dale Laing-Hall. You will leave with one clear place to start, whether or not we work together.</p>
@@ -171,7 +279,7 @@ footer a{color:var(--blue)}
   <div class="wrap">
     <p>The LEAD Workplace EQ Audit is a self-check created by Dr. Dale Laing-Hall, DBA, MS-HRM, SHRM-CP, founder of Dale Reports, LLC. It is a starting point for conversation, not a validated psychological assessment.</p>
     <p>Privacy: we collect only what you type here (name, email, optional organization and role, and your answers) to send your results and follow up. We do not sell or share it. To be removed, reply "unsubscribe" to any email from us.</p>
-    <p>© 2026 Dale Reports, LLC. LEAD: Learn Emotional Intelligence · Empower · Align with Purpose · Drive Positive Impact.</p>
+    <p>© 2026 Dale Reports, LLC. LEAD: Learn Emotional Literacy · Empower · Align with Purpose · Drive Positive Impact.</p>
   </div>
 </footer>
 
@@ -180,7 +288,7 @@ footer a{color:var(--blue)}
   // Google Apps Script web app that emails results and records the lead (in Dr. Dale's Google account).
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwwHCqprWE2ZQNYCoov6j3LmqjYC-ayoAfCIurfzwKUzSejsvMLPcuzwVEGe20sfbXH2g/exec";
 
-  var PARTS=[{key:"L",name:"Learn Emotional Intelligence",short:"Learn"},{key:"E",name:"Empower",short:"Empower"},{key:"A",name:"Align with Purpose",short:"Align"},{key:"D",name:"Drive Positive Impact",short:"Drive"}];
+  var PARTS=[{key:"L",name:"Learn Emotional Literacy",short:"Learn"},{key:"E",name:"Empower",short:"Empower"},{key:"A",name:"Align with Purpose",short:"Align"},{key:"D",name:"Drive Positive Impact",short:"Drive"}];
   var Q=[
     ["L","Leaders here can name what they are feeling under pressure before they react."],
     ["L","People can talk about stress or frustration at work without being seen as weak."],
@@ -230,7 +338,7 @@ footer a{color:var(--blue)}
     try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"visit",kind:kind,src:SRC,ref:ref,vid:VID})}).catch(function(){});}catch(e){}
   }
   track("visit");
-  function show(id){["start","quiz","results"].forEach(function(s){$(s).hidden=(s!==id);});window.scrollTo(0,0);}
+  function show(id){["start","quiz","results"].forEach(function(s){$(s).hidden=(s!==id);});if(id==="start"){window.scrollTo(0,0);}else{try{$(id).scrollIntoView({block:"start"});window.scrollBy(0,-12);}catch(e){window.scrollTo(0,0);}}}
   function partOf(k){return PARTS.filter(function(p){return p.key===k;})[0];}
 
   $("who").addEventListener("submit",function(ev){
@@ -278,28 +386,135 @@ footer a{color:var(--blue)}
   }
   function level(p){return p>=75?"high":p>=50?"mid":"low";}
 
+  // Dashboard (added Dec 9, 2026): a 30-day plan for the lowest part, one small step a week.
+  var PLAN={
+    L:["Open one meeting a day with a one-word check-in: \"How are you arriving?\" Go first yourself.",
+       "Practice pause-and-name: before you react under pressure, name the feeling to yourself (\"I'm frustrated\"), then respond.",
+       "Notice one change in someone (quieter, late, short). Ask privately: \"I noticed... how are you doing?\"",
+       "Ask your team: \"What feeling shows up most on hard days here?\" Listen, write it down, and change one thing."],
+    E:["Name one decision your team can own fully this month, and tell them out loud.",
+       "Ask, \"What is one thing I could do differently?\" Thank the person, and act on one answer where people can see it.",
+       "When a mistake happens, ask \"What did we learn?\" before \"Who did this?\"",
+       "Swap one correction for coaching: ask a question instead of handing over the answer."],
+    A:["Name one value. Check your last three big decisions against it, out loud, with your team.",
+       "Ask each person: \"What does your work make possible?\" Help anyone who is not sure.",
+       "Recognize one person for how they got a result, not only for the result.",
+       "Find one meeting, report or task you can drop to give people room to breathe."],
+    D:["Hold one stay conversation: \"What keeps you here, and what might make you leave?\"",
+       "Bring up one small issue early. Name the fact, then ask, \"What is your read on this?\"",
+       "After a disagreement, close the loop with a short check-in so the team recovers together.",
+       "Pick one people number to watch each month (turnover, engagement or burnout) next to your output numbers."]
+  };
+  var fromLink=false;
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function fmtDate(d){try{return new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});}catch(e){return d;}}
+  function dashLink(){return location.origin+location.pathname+"#r="+answers.join("");}
+  function loadHist(){try{var h=JSON.parse(localStorage.getItem("leadAuditHistory")||"[]");return Array.isArray(h)?h:[];}catch(e){return [];}}
+  function saveHist(h){try{localStorage.setItem("leadAuditHistory",JSON.stringify(h.slice(-12)));}catch(e){}}
+
   function finish(){
     var s=scores(), band=BANDS.filter(function(b){return s.total>=b.min;})[0];
+    var sorted=PARTS.slice().sort(function(a,b){return s[a.key]-s[b.key];});
+    var lowest=sorted[0].key, highest=sorted[sorted.length-1].key;
+    var code=answers.join("");
+
+    // Score ring and band
     $("total").textContent=s.total;
+    $("ringfg").style.strokeDashoffset=String(314.16*(1-s.total/100));
     var bEl=$("band"); bEl.textContent=band.label; bEl.className="band "+band.cls;
     $("bandtext").textContent=band.text;
-    var lowest=PARTS.slice().sort(function(a,b){return s[a.key]-s[b.key];})[0].key;
+    $("strong-name").textContent=highest+" · "+partOf(highest).name; $("strong-pct").textContent=s[highest];
+    $("low-name").textContent=lowest+" · "+partOf(lowest).name; $("low-pct").textContent=s[lowest];
+
+    // History on this device: compare with the last different result
+    var hist=loadHist(), prev=null;
+    if(!fromLink && !(hist.length && hist[hist.length-1].a===code)){hist.push({d:new Date().toISOString(),a:code,t:s.total});saveHist(hist);}
+    // Compare this result with the one taken before it (a saved link from another device has no history here)
+    var me=-1; for(var h=hist.length-1;h>=0;h--){if(hist[h].a===code){me=h;break;}}
+    for(var h2=me-1;h2>=0;h2--){if(hist[h2].a!==code){prev=hist[h2];break;}}
+    var dEl=$("delta");
+    if(prev && typeof prev.t==="number"){var diff=s.total-prev.t;dEl.textContent="Since "+fmtDate(prev.d)+": "+prev.t+" → "+s.total+" ("+(diff>0?"+":"")+diff+")";dEl.hidden=false;}else{dEl.hidden=true;}
+    var hb=$("histlist"); hb.innerHTML="";
+    if(hist.length>1){hist.slice().reverse().forEach(function(x){hb.appendChild(el("li",null,fmtDate(x.d)+": "+x.t+" out of 100"));});$("history").hidden=false;}else{$("history").hidden=true;}
+
+    // Bar chart with Growing (50) and Thriving (75) lines
+    var ch=$("chart"); ch.innerHTML="";
+    PARTS.forEach(function(p){
+      var pct=s[p.key], row=el("div","crow");
+      var nm=el("div","cname"); var em=el("em",null,p.key); nm.appendChild(em); nm.appendChild(document.createTextNode(p.short));
+      var tag=p.key===lowest?"Start here":(p.key===highest?"Strongest":"");
+      if(tag)nm.appendChild(el("span","ctag",tag));
+      var tr=el("div","track"); tr.title=p.name+": "+pct+" out of 100";
+      [50,75].forEach(function(m){var mk=el("span","mark");mk.style.left=m+"%";tr.appendChild(mk);});
+      var fill=el("i",p.key===lowest?"is-low":(p.key===highest?"is-high":""));
+      tr.insertBefore(fill,tr.firstChild);
+      setTimeout(function(){fill.style.width=Math.max(pct,1)+"%";},60);
+      row.appendChild(nm); row.appendChild(tr); row.appendChild(el("div","cval",String(pct)));
+      ch.appendChild(row);
+    });
+    var ax=el("div","axis"); ax.appendChild(el("div")); var axm=el("div");
+    [["0",0],["50",50],["75",75],["100",100]].forEach(function(t){var sp=el("span",null,t[0]);sp.style.left=t[1]+"%";axm.appendChild(sp);});
+    ax.appendChild(axm); ax.appendChild(el("div")); ch.appendChild(ax);
+
+    // Part cards, each opening to the person's own answers
     var box=$("pillars"); box.innerHTML="";
     PARTS.forEach(function(p){
-      var pct=s[p.key], el=document.createElement("div"); el.className="pillar";
-      var top=document.createElement("div"); top.className="pillar-top";
-      var h=document.createElement("h3"); var em=document.createElement("em"); em.textContent=p.key; h.appendChild(em); h.appendChild(document.createTextNode(p.name));
-      var pc=document.createElement("span"); pc.className="pct"; pc.textContent=pct+"%";
-      top.appendChild(h); top.appendChild(pc);
-      var bar=document.createElement("div"); bar.className="bar"; var fill=document.createElement("i"); fill.style.width=pct+"%"; bar.appendChild(fill);
-      var nx=document.createElement("p"); nx.className="next";
-      if(p.key===lowest){var st=document.createElement("strong"); st.textContent="Start here. "; nx.appendChild(st);}
+      var pct=s[p.key], d=el("details","pillar"), sm=el("summary");
+      var top=el("div","pillar-top");
+      var h3=el("h3"); h3.appendChild(el("em",null,p.key)); h3.appendChild(document.createTextNode(p.name));
+      top.appendChild(h3); top.appendChild(el("span","pct",pct+" / 100"));
+      var bar=el("div","bar"); var fi=el("i"); fi.style.width=pct+"%"; bar.appendChild(fi);
+      var nx=el("p","next");
+      if(p.key===lowest){nx.appendChild(el("strong",null,"Start here. "));}
       nx.appendChild(document.createTextNode(NEXT[p.key][level(pct)]));
-      el.appendChild(top); el.appendChild(bar); el.appendChild(nx); box.appendChild(el);
+      var more=el("span","more"); more.appendChild(el("span","closed","See how you answered ▾")); more.appendChild(el("span","opened","Hide your answers ▴"));
+      sm.appendChild(top); sm.appendChild(bar); sm.appendChild(nx); sm.appendChild(more); d.appendChild(sm);
+      var ul=el("ul","answers");
+      Q.forEach(function(q,k){if(q[0]!==p.key)return;var li=el("li");li.appendChild(el("span",null,q[1]));li.appendChild(el("span","chip"+(answers[k]<=2?" lo":""),SCALE[answers[k]-1]));ul.appendChild(li);});
+      d.appendChild(ul); box.appendChild(d);
     });
+
+    // The three lowest-rated statements
+    var idx=Q.map(function(q,k){return k;}).sort(function(a,b){return answers[a]-answers[b]||a-b;}).slice(0,3);
+    var lows=$("lows"); lows.innerHTML="";
+    idx.forEach(function(k){var li=el("li",null,Q[k][1]);li.appendChild(el("span",null,partOf(Q[k][0]).name+" · you said "+SCALE[answers[k]-1].toLowerCase()));lows.appendChild(li);});
+
+    // 30-day plan with ticks saved on this device
+    $("plan-part").textContent=partOf(lowest).name;
+    var pl=$("plan"); pl.innerHTML="";
+    var tickKey="leadAuditPlan:"+code, ticks={};
+    try{ticks=JSON.parse(localStorage.getItem(tickKey)||"{}")||{};}catch(e){ticks={};}
+    PLAN[lowest].forEach(function(step,w){
+      var li=el("li"), lb=el("label"), cb=el("input"); cb.type="checkbox"; cb.checked=!!ticks[w];
+      cb.addEventListener("change",function(){ticks[w]=cb.checked;try{localStorage.setItem(tickKey,JSON.stringify(ticks));}catch(e){}});
+      var tx=el("span"); tx.appendChild(el("b",null,"Week "+(w+1))); tx.appendChild(document.createTextNode(step));
+      lb.appendChild(cb); lb.appendChild(tx); li.appendChild(lb); pl.appendChild(li);
+    });
+
+    try{history.replaceState(null,"",location.pathname+location.search+"#r="+code);}catch(e){}
     show("results");
-    send();
+    if(fromLink){var m=$("sent");m.className="sent wait";m.textContent="This is your saved LEAD dashboard. Retake the audit any time to see how things have moved.";}
+    else send();
   }
+
+  $("copylink").addEventListener("click",function(){
+    var link=dashLink(), done=function(){$("copied").hidden=false;};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){prompt("Copy your dashboard link:",link);});}
+    else{prompt("Copy your dashboard link:",link);}
+  });
+  $("retake").addEventListener("click",function(){
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+    fromLink=false; $("copied").hidden=true;
+    show("start");
+  });
+
+  // A saved dashboard link (#r= and 20 answers, each 1-5) opens the dashboard directly. Nothing is sent or emailed.
+  (function(){
+    var m=/^#r=([1-5]{20})$/.exec(location.hash||"");
+    if(!m)return;
+    answers=m[1].split("").map(Number); fromLink=true; finish();
+  })();
 
   function send(){
     var msg=$("sent");
